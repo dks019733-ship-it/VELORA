@@ -1284,14 +1284,14 @@ fun CompactTrackRow(
 private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier = Modifier) {
     val style = MaterialTheme.typography.displayLarge
     val logoHeight = with(LocalDensity.current) { (style.fontSize * LOGO_TO_FONT).toDp() }
-    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp)) {
+    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 12.dp)) {
         if (hideBranding) {
             Text(
                 text = title,
                 style = style,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
-                modifier = Modifier.padding(bottom = 8.dp),
+                modifier = Modifier.padding(bottom = 10.dp),
             )
         } else {
             Wordmark(
@@ -1299,19 +1299,32 @@ private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier =
                 fontSize = style.fontSize * MUSIC_TO_FONT,
                 color = MaterialTheme.colorScheme.onBackground,
                 gap = 2.dp,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(bottom = 14.dp),
             )
         }
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f),
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.62f),
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.38f),
+                            Color.Transparent,
+                        ),
+                    ),
+                ),
         )
-        // "Listen now" is hidden for now; the wordmark above stays.
-        // Text(
-        //     text = title,
-        //     style = style,
-        //     color = MaterialTheme.colorScheme.onBackground,
-        // )
     }
 }
 
