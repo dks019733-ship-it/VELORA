@@ -97,7 +97,7 @@ internal object DynamicIslandOverlayController {
         overlay = null
         controller?.release()
         controller = null
-        controllerFuture?.let(MediaController::releaseFuture)
+        controllerFuture?.let { MediaController.releaseFuture(it) }
         controllerFuture = null
     }
 
