@@ -21,7 +21,7 @@ This is an overlay presentation of the existing playback session. It does not cr
 - Compact pill: album artwork, track title, artist, and play/pause.
 - Tap the compact pill to expand.
 - Swipe down on the header to expand; swipe up to collapse.
-- Expanded panel: previous, progress indicator, and next.
+- Expanded panel: previous, progress indicator, next, and an explicit collapse control for accessibility.
 - Tap the expanded header to return to VELORA.
 - Playback state and metadata are read from Media3; controls are sent to the same session.
 
@@ -29,7 +29,7 @@ This is an overlay presentation of the existing playback session. It does not cr
 
 - No audio processing, waveform rendering, blur, canvas, or continuous animation is added.
 - Artwork bytes are decoded to a small sampled bitmap rather than retaining a full-resolution cover in the overlay.
-- Position updates run only while expanded, at a 750 ms interval; the compact state has no polling loop.
+- Position updates run only while expanded, at a 750 ms interval; the compact state has no polling loop. Expansion uses a short scale transition and respects VELORA's reduce-animation setting.
 - The media controller and overlay window are released when the app returns to foreground, playback ends, or no active media item exists. This avoids keeping the playback service bound just for a hidden overlay.
 - The overlay is not a foreground service. It relies on the existing media-playback service and does not start a new foreground service from the background.
 - The panel width is capped by available display width with side margins.
