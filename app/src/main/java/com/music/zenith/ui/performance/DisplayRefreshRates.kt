@@ -9,7 +9,7 @@ private const val MAX_REASONABLE_REFRESH_RATE = 240
 
 /** Refresh rates the current display can actually select, normalized for UI labels. */
 fun Display?.supportedPerformanceRefreshRates(): List<Int> {
-    val fallback = this?.refreshRate?.roundToInt()?.coerceAtLeast(MIN_PERFORMANCE_REFRESH_RATE) ?: 60
+    val fallback = this?.refreshRate?.roundToInt()?.coerceAtLeast(1) ?: 60
     return this?.supportedModes
         ?.asSequence()
         ?.map { it.refreshRate.roundToInt() }
