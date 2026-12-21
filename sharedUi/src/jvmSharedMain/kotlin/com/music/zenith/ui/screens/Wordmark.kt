@@ -53,7 +53,7 @@ internal fun Wordmark(
                 modifier = Modifier.height(logoHeight).aspectRatio(WORDMARK_ASPECT),
             )
             Text(
-                text = "Music",
+                text = "VELORA",
                 color = color,
                 fontSize = fontSize,
                 fontWeight = FontWeight.SemiBold,
