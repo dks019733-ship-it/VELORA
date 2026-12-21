@@ -244,6 +244,26 @@ fun SettingsScreen(
     onCustomizeHome: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    val dynamicIslandPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) {
+        AppSettings.setDynamicIslandEnabled(Settings.canDrawOverlays(context))
+    }
+    val onDynamicIslandChange: (Boolean) -> Unit = { enabled ->
+        if (!enabled) {
+            AppSettings.setDynamicIslandEnabled(false)
+            com.music.zenith.playback.DynamicIslandOverlayController.hide()
+        } else if (Settings.canDrawOverlays(context)) {
+            AppSettings.setDynamicIslandEnabled(true)
+        } else {
+            dynamicIslandPermissionLauncher.launch(
+                Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:${context.packageName}"),
+                ),
+            )
+        }
+    }
 
     val wifiQuality by AppSettings.audioQualityWifi.collectAsStateWithLifecycle()
     val cellularQuality by AppSettings.audioQualityCellular.collectAsStateWithLifecycle()
@@ -329,6 +349,7 @@ fun SettingsScreen(
     val stillVideoCovers by AppSettings.stillVideoCovers.collectAsStateWithLifecycle()
     val filterNonMusicAudio by AppSettings.filterNonMusicAudio.collectAsStateWithLifecycle()
     val localMusicFolderUri by AppSettings.localMusicFolderUri.collectAsStateWithLifecycle()
+    val dynamicIslandEnabled by AppSettings.dynamicIslandEnabled.collectAsStateWithLifecycle()
     val highPerformanceMode by AppSettings.highPerformanceMode.collectAsStateWithLifecycle()
     val performanceRefreshRate by AppSettings.performanceRefreshRate.collectAsStateWithLifecycle()
     val currentDisplay = LocalView.current.display
@@ -1483,6 +1504,24 @@ fun SettingsScreen(
         }
 
         if (shows(SettingsCategory.PERFORMANCE)) SearchableSettingsGroup(search, header = stringResource(R.string.performance)) {
+            val dynamicIslandTitle = stringResource(R.string.dynamic_island)
+            row(dynamicIslandTitle, "floating player", "overlay", "music") {
+                SettingsRow(
+                    icon = Icons.Rounded.GraphicEq,
+                    title = dynamicIslandTitle,
+                    subtitle = stringResource(
+                        if (dynamicIslandEnabled) R.string.dynamic_island_active
+                        else R.string.dynamic_island_subtitle,
+                    ),
+                    trailing = {
+                        IosSwitch(
+                            checked = dynamicIslandEnabled,
+                            onCheckedChange = onDynamicIslandChange,
+                        )
+                    },
+                    onClick = { onDynamicIslandChange(!dynamicIslandEnabled) },
+                )
+            }
             val highPerformanceModeTitle = stringResource(R.string.high_performance_mode)
             row(highPerformanceModeTitle, "frame rate", "refresh rate", "hz", "battery", "smooth") {
                 SettingsRow(
