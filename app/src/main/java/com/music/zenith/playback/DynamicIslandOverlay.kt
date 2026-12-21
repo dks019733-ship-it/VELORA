@@ -81,7 +81,11 @@ internal object DynamicIslandOverlayController {
                     controllerFuture = null
                     if (built == null) return@post
                     controller = built
-                    if (wanted && Settings.canDrawOverlays(app)) showWithPlayer(app, built)
+                    if (!wanted || !Settings.canDrawOverlays(app)) {
+                        hide()
+                        return@post
+                    }
+                    showWithPlayer(app, built)
                 }
             },
             MoreExecutors.directExecutor(),
