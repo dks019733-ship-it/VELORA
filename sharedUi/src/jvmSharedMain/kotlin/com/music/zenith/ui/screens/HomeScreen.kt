@@ -1296,7 +1296,7 @@ private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier =
         } else {
             Wordmark(
                 logoHeight = logoHeight,
-                fontSize = style.fontSize * MUSIC_TO_FONT,
+                fontSize = style.fontSize * WORDMARK_TO_FONT,
                 color = MaterialTheme.colorScheme.onBackground,
                 gap = 2.dp,
                 modifier = Modifier.padding(bottom = 8.dp),
@@ -1331,7 +1331,7 @@ private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier =
 /** The wordmark's height against the heading's font size. */
 private const val LOGO_TO_FONT = 0.70f
 
-/** The "Music" word's size against the heading's font size. */
+/** The VELORA wordmark size against the heading's font size. */
 private const val MUSIC_TO_FONT = 0.88f
 
 /**
