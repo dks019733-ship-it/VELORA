@@ -17,6 +17,13 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -117,6 +124,8 @@ internal object DynamicIslandOverlayController {
     ) {
         private val windowManager = context.getSystemService(WindowManager::class.java)
         private val handler = Handler(Looper.getMainLooper())
+        private val artworkScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private var artworkJob: Job? = null
         private var root: LinearLayout? = null
         private var header: LinearLayout? = null
         private var controls: LinearLayout? = null
@@ -164,15 +173,15 @@ internal object DynamicIslandOverlayController {
                 attached = true
                 player.addListener(listener)
                 updateContent()
-            } catch (_: SecurityException) {
-                attached = false
-            } catch (_: WindowManager.BadTokenException) {
+            } catch (_: RuntimeException) {
                 attached = false
             }
         }
 
         fun hide() {
             handler.removeCallbacks(progressTick)
+            artworkJob?.cancel()
+            artworkScope.cancel()
             if (attached) {
                 player.removeListener(listener)
                 root?.let { view ->
@@ -327,6 +336,10 @@ internal object DynamicIslandOverlayController {
                 params.width = panelWidth(value)
                 params.height = WindowManager.LayoutParams.WRAP_CONTENT
                 runCatching { windowManager.updateViewLayout(view, params) }
+                view.animate().cancel()
+                view.scaleX = 0.97f
+                view.scaleY = 0.97f
+                view.animate().scaleX(1f).scaleY(1f).setDuration(180L).start()
             }
             handler.removeCallbacks(progressTick)
             if (value) handler.post(progressTick)
@@ -345,7 +358,19 @@ internal object DynamicIslandOverlayController {
             val artData = metadata.artworkData
             if (artData !== lastArtwork) {
                 lastArtwork = artData
-                artwork?.setImageBitmap(decodeArtwork(artData))
+                artworkJob?.cancel()
+                if (artData == null) {
+                    artwork?.setImageDrawable(null)
+                } else {
+                    artworkJob = artworkScope.launch {
+                        val bitmap = decodeArtwork(artData)
+                        withContext(Dispatchers.Main.immediate) {
+                            if (attached && lastArtwork === artData) {
+                                artwork?.setImageBitmap(bitmap)
+                            }
+                        }
+                    }
+                }
             }
             updateProgress()
         }
