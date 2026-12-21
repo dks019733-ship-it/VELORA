@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Zenith</string>
     <string name="playback_channel_name">Now playing</string>
+    <string name="dynamic_island">Dynamic Island</string>
+    <string name="dynamic_island_subtitle">Show a compact floating music player above other apps. Requires display-over-apps permission.</string>
+    <string name="dynamic_island_active">Floating music player is enabled</string>
 
     <string name="download_notification_title">Downloading</string>
     <string name="download_notification_starting">Starting</string>
