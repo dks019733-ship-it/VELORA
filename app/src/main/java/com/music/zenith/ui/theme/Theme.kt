@@ -220,7 +220,7 @@ private fun Typography.withFamily(family: FontFamily) = Typography(
 fun ZenithTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     font: AppFont = AppFont.DEFAULT,
-    accent: AccentColor = AccentColor.RED,
+    accent: AccentColor = AccentColor.GRAY,
     content: @Composable () -> Unit,
 ) {
     val scheme = remember(darkTheme, accent) {
