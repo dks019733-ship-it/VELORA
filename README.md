@@ -100,16 +100,16 @@ The private submodule is a required dependency in the current Gradle settings. D
 
 ### CI / APK publishing
 
-The [Build APK workflow](https://github.com/dks019733-ship-it/VELORA/actions/workflows/build-apk.yml) runs for pushes to supported branches and for version tags.
+The [Build APK workflow](https://github.com/dks019733-ship-it/VELORA/actions/workflows/build-apk.yml) runs on pushes to `main`, version tags (`v*`) and manual dispatch. A successful push to `main` uploads a short-lived development APK artifact to that workflow run; it does not publish a public Release. A version tag builds the release APK variants and attaches them to a GitHub Release.
 
-Repository maintainers must configure the required GitHub Actions secrets securely:
+Repository maintainers must configure the required GitHub Actions secrets securely before expecting a successful build:
 
 - `PRIVATE_MODULE_TOKEN` — read access to the required private submodule.
 - `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and optionally `KEY_PASSWORD` — the established Android release signing identity.
 
 Never commit the keystore, passwords, access tokens or API secrets to the repository. A build without the established signing key must not be distributed as an update for an existing installation.
 
-For a versioned release, publish a version tag such as `v1.0.0` only after the version, signing identity, build and device tests have been reviewed. The workflow attaches APKs to the GitHub Release.
+For a versioned release, publish a version tag such as `v1.0.0` only after the version, signing identity, build and device tests have been reviewed. The workflow also uploads the R8 mapping file as a VELORA Actions artifact; it does not write to any upstream repository.
 
 ## Compatibility and update identity
 
