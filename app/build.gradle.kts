@@ -171,7 +171,7 @@ android {
         buildConfigField("String", "FRAME_A", "\"${signatureKeyParts[0]}\"")
         buildConfigField("String", "FRAME_B", "\"${signatureKeyParts[1]}\"")
         buildConfigField("String", "FRAME_C", "\"${signatureKeyParts[2]}\"")
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"Zenith-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"VELORA-\"")
         buildConfigField("String", "ANALYSIS_API_URL", "\"${analysisApiUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         buildConfigField("String", "ANALYSIS_API_KEY", "\"${analysisApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         buildConfigField("String", "UPDATE_REPO", "\"${updateRepo.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
