@@ -89,6 +89,11 @@ internal object DynamicIslandOverlayController {
         }
         wanted = false
         overlay?.hide()
+        overlay = null
+        controller?.release()
+        controller = null
+        controllerFuture?.cancel(false)
+        controllerFuture = null
     }
 
     private fun showWithPlayer(context: Context, player: Player) {
@@ -97,13 +102,14 @@ internal object DynamicIslandOverlayController {
             player.playbackState == Player.STATE_IDLE ||
             player.playbackState == Player.STATE_ENDED
         ) return
-        val window = overlay ?: OverlayWindow(context, player).also { overlay = it }
+        val window = overlay ?: OverlayWindow(context, player) { hide() }.also { overlay = it }
         window.show()
     }
 
     private class OverlayWindow(
         private val context: Context,
         private val player: Player,
+        private val onPlaybackEnded: () -> Unit,
     ) {
         private val windowManager = context.getSystemService(WindowManager::class.java)
         private val handler = Handler(Looper.getMainLooper())
@@ -136,6 +142,7 @@ internal object DynamicIslandOverlayController {
                     player.playbackState == Player.STATE_ENDED
                 ) {
                     hide()
+                    onPlaybackEnded()
                 } else {
                     updateContent()
                 }
