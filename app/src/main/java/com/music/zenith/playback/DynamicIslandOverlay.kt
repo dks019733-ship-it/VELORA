@@ -97,11 +97,15 @@ internal object DynamicIslandOverlayController {
     }
 
     private fun showWithPlayer(context: Context, player: Player) {
-        if (!wanted || !Settings.canDrawOverlays(context)) return
-        if (player.currentMediaItem == null ||
+        if (!wanted) return
+        if (!Settings.canDrawOverlays(context) ||
+            player.currentMediaItem == null ||
             player.playbackState == Player.STATE_IDLE ||
             player.playbackState == Player.STATE_ENDED
-        ) return
+        ) {
+            hide()
+            return
+        }
         val window = overlay ?: OverlayWindow(context, player) { hide() }.also { overlay = it }
         window.show()
     }
