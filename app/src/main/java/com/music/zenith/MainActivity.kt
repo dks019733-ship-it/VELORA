@@ -446,6 +446,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (AppSettings.dynamicIslandEnabled.value &&
+            !android.provider.Settings.canDrawOverlays(this)
+        ) {
+            AppSettings.setDynamicIslandEnabled(false)
+        }
         com.music.zenith.playback.DynamicIslandOverlayController.hide()
     }
 
