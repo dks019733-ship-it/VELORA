@@ -30,6 +30,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.media3.common.Player
+import com.music.zenith.data.settings.AppSettings
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
@@ -202,7 +203,7 @@ internal object DynamicIslandOverlayController {
             val top = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                minimumHeight = dp(48)
+                minimumHeight = dp(52)
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
@@ -247,7 +248,7 @@ internal object DynamicIslandOverlayController {
             val play = actionButton(android.R.drawable.ic_media_play, "Play or pause") {
                 if (player.isPlaying) player.pause() else player.play()
             }
-            top.addView(play, LinearLayout.LayoutParams(dp(38), dp(38)))
+            top.addView(play, LinearLayout.LayoutParams(dp(48), dp(48)))
 
             val bottom = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -261,23 +262,27 @@ internal object DynamicIslandOverlayController {
             val next = actionButton(android.R.drawable.ic_media_next, "Next track") {
                 player.seekToNextMediaItem()
             }
+            val collapse = actionButton(android.R.drawable.arrow_up_float, "Collapse player") {
+                setExpanded(false)
+            }
             val seekProgress = ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
                 max = PROGRESS_MAX
                 progressTintList = ColorStateList.valueOf(Color.WHITE)
                 progressBackgroundTintList = ColorStateList.valueOf(PROGRESS_TRACK)
                 contentDescription = "Playback progress"
             }
-            bottom.addView(previous, LinearLayout.LayoutParams(dp(38), dp(32)))
+            bottom.addView(previous, LinearLayout.LayoutParams(dp(48), dp(48)))
             bottom.addView(seekProgress, LinearLayout.LayoutParams(0, dp(3), 1f).apply {
-                setMargins(dp(8), 0, dp(8), 0)
+                setMargins(dp(6), 0, dp(6), 0)
             })
-            bottom.addView(next, LinearLayout.LayoutParams(dp(38), dp(32)))
+            bottom.addView(next, LinearLayout.LayoutParams(dp(48), dp(48)))
+            bottom.addView(collapse, LinearLayout.LayoutParams(dp(48), dp(48)))
 
             panel.addView(top, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(48),
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(52),
             ))
             panel.addView(bottom, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(40),
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(48),
             ))
             root = panel
             header = top
@@ -335,9 +340,14 @@ internal object DynamicIslandOverlayController {
                 params.height = WindowManager.LayoutParams.WRAP_CONTENT
                 runCatching { windowManager.updateViewLayout(view, params) }
                 view.animate().cancel()
-                view.scaleX = 0.97f
-                view.scaleY = 0.97f
-                view.animate().scaleX(1f).scaleY(1f).setDuration(180L).start()
+                if (!AppSettings.reduceAnimation.value) {
+                    view.scaleX = 0.97f
+                    view.scaleY = 0.97f
+                    view.animate().scaleX(1f).scaleY(1f).setDuration(180L).start()
+                } else {
+                    view.scaleX = 1f
+                    view.scaleY = 1f
+                }
             }
             handler.removeCallbacks(progressTick)
             if (value) handler.post(progressTick)
