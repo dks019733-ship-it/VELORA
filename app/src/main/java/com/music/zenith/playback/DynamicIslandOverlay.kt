@@ -51,7 +51,6 @@ internal object DynamicIslandOverlayController {
     private var controller: MediaController? = null
     private var overlay: OverlayWindow? = null
     private var wanted = false
-    private var appContext: Context? = null
 
     fun show(context: Context) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
@@ -61,7 +60,6 @@ internal object DynamicIslandOverlayController {
         val app = context.applicationContext
         if (!Settings.canDrawOverlays(app)) return
         wanted = true
-        appContext = app
         controller?.let {
             showWithPlayer(app, it)
             return
@@ -99,7 +97,7 @@ internal object DynamicIslandOverlayController {
         overlay = null
         controller?.release()
         controller = null
-        controllerFuture?.cancel(false)
+        controllerFuture?.let(MediaController::releaseFuture)
         controllerFuture = null
     }
 
