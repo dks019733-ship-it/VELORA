@@ -1332,7 +1332,7 @@ private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier =
 private const val LOGO_TO_FONT = 0.70f
 
 /** The VELORA wordmark size against the heading's font size. */
-private const val MUSIC_TO_FONT = 0.88f
+private const val WORDMARK_TO_FONT = 0.88f
 
 /**
  * Shared by the home feed, Explore and Library so headings line up across tabs.
