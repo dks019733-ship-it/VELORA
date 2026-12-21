@@ -885,6 +885,9 @@ object AppSettings {
      */
     val onboardingComplete = MutableStateFlow(false)
 
+    /** User opt-in for the floating music pill shown above other apps. */
+    val dynamicIslandEnabled = MutableStateFlow(false)
+
     /** Requests a sustained high-refresh UI. Off keeps Android's automatic policy. */
     val highPerformanceMode = MutableStateFlow(false)
 
@@ -1722,6 +1725,7 @@ object AppSettings {
         coverFluidAnimation.value = prefs.getBoolean(KEY_COVER_FLUID_ANIMATION, false)
         coverMixOnlyEffects.value = prefs.getBoolean(KEY_COVER_MIX_ONLY_EFFECTS, false)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
+        dynamicIslandEnabled.value = prefs.getBoolean(KEY_DYNAMIC_ISLAND_ENABLED, false)
         highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         performanceRefreshRate.value = normalizePerformanceRefreshRate(
             prefs.getInt(KEY_PERFORMANCE_REFRESH_RATE, DEFAULT_PERFORMANCE_REFRESH_RATE),
@@ -3079,6 +3083,11 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_PROGRESSIVE_BLUR, value).apply()
     }
 
+    fun setDynamicIslandEnabled(value: Boolean) {
+        dynamicIslandEnabled.value = value
+        prefs.edit().putBoolean(KEY_DYNAMIC_ISLAND_ENABLED, value).apply()
+    }
+
     fun setHighPerformanceMode(value: Boolean) {
         highPerformanceMode.value = value
         if (value) {
@@ -4137,6 +4146,7 @@ object AppSettings {
     private const val KEY_COVER_FLUID_ANIMATION = "cover_fluid_animation"
     private const val KEY_COVER_MIX_ONLY_EFFECTS = "cover_mix_only_effects"
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
+    private const val KEY_DYNAMIC_ISLAND_ENABLED = "dynamic_island_enabled"
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
     private const val KEY_STOP_ON_TASK_REMOVED = "stop_on_task_removed"
