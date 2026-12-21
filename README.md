@@ -2,223 +2,125 @@
 
 <br/>
 
-<a href="https://github.com/rezapranata089-bit/Zenith/releases/latest"><img src=".github/assets/banner.svg" alt="Zenith – A YouTube Music player for Android with an Apple Music–style interface" width="100%" /></a>
+<img src=".github/assets/banner.svg" alt="VELORA — Premium Music Player" width="100%" />
+
+<p><strong>A considered listening experience.</strong><br/>
+A premium, minimalist Android music player built around focused listening, expressive artwork and thoughtful controls.</p>
 
 <p>
-<a href="https://github.com/rezapranata089-bit/Zenith/releases/latest"><img src="https://img.shields.io/github/v/release/rezapranata089-bit/Zenith?style=flat-square&amp;labelColor=0d1117&amp;color=ff4d6d" alt="Latest release" /></a>
-<a href="https://github.com/rezapranata089-bit/Zenith/releases"><img src="https://img.shields.io/github/downloads/rezapranata089-bit/Zenith/total?style=flat-square&amp;labelColor=0d1117&amp;color=ff4d6d" alt="Downloads" /></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/rezapranata089-bit/Zenith?style=flat-square&amp;labelColor=0d1117&amp;color=ff4d6d" alt="License" /></a>
-<img src="https://img.shields.io/badge/Android-8.0%2B-ff4d6d?style=flat-square&amp;labelColor=0d1117" alt="Android 8.0+" />
-<a href="https://www.reddit.com/r/ZenithMusic/s/gN6chb7onR"><img src="https://img.shields.io/badge/Reddit-r%2FZenithMusic-ff4d6d?style=flat-square&amp;logo=reddit&amp;logoColor=white&amp;labelColor=0d1117" alt="Reddit community" /></a>
+<a href="https://github.com/dks019733-ship-it/VELORA/releases"><img src="https://img.shields.io/github/v/release/dks019733-ship-it/VELORA?style=flat-square&label=release&labelColor=101114&color=C8CDD7" alt="Latest release" /></a>
+<a href="https://github.com/dks019733-ship-it/VELORA/actions/workflows/build-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/dks019733-ship-it/VELORA/build-apk.yml?branch=main&style=flat-square&label=build&labelColor=101114&color=C8CDD7" alt="Build status" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/dks019733-ship-it/VELORA?style=flat-square&labelColor=101114&color=C8CDD7" alt="License" /></a>
+<img src="https://img.shields.io/badge/Android-8.0%2B-C8CDD7?style=flat-square&labelColor=101114" alt="Android 8.0+" />
 </p>
 
-<a href="https://github.com/rezapranata089-bit/Zenith/releases/latest"><img src="https://img.shields.io/badge/Download%20the%20latest%20APK-ff4d6d?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download the latest APK" /></a>
+<a href="https://github.com/dks019733-ship-it/VELORA/releases"><img src="https://img.shields.io/badge/GET%20VELORA-Download%20APKs-C8CDD7?style=for-the-badge&logo=android&logoColor=101114&labelColor=101114" alt="Download VELORA APK" /></a>
 
 <p>
-<a href="#screenshots">Screenshots</a> ·
-<a href="#highlights">Highlights</a> ·
 <a href="#download">Download</a> ·
+<a href="#product-direction">Product</a> ·
 <a href="#features">Features</a> ·
-<a href="#whats-different-from-bitchord">What's different</a> ·
-<a href="#community">Community</a> ·
-<a href="#support">Support</a> ·
-<a href="#credits">Credits</a>
+<a href="#development">Development</a> ·
+<a href="#credits-and-license">Credits & License</a>
 </p>
 
 </div>
 
 > [!IMPORTANT]
-> Zenith is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
-
-> [!NOTE]
-> **A note from the developer:** Zenith is built entirely on my phone. I don't have a laptop or PC of my own, so every line of code, every build and every release is done from mobile. It's slow and sometimes painful, so please bear with me if you run into bugs or rough edges. If something is broken or missing, please [open an issue](../../issues). Thank you for using Zenith!
-
----
-
-## Screenshots
-
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/screenshot-1.jpg" alt="Home" width="100%" /><br/><sub><b>Home</b></sub></td>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/screenshot-2.jpg" alt="Explore" width="100%" /><br/><sub><b>Explore</b></sub></td>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/screenshot-3.jpg" alt="Library" width="100%" /><br/><sub><b>Library</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/screenshot-4.jpg" alt="Liked Music" width="100%" /><br/><sub><b>Liked Music</b></sub></td>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/18.jpg" alt="Player" width="100%" /><br/><sub><b>Player</b></sub></td>
-    <td align="center" width="33%"><img src=".github/assets/screenshots/17.jpg" alt="Album" width="100%" /><br/><sub><b>Album</b></sub></td>
-  </tr>
-</table>
-</div>
-
----
-
-## Highlights
-
-| Area | What you get |
-| --- | --- |
-| **Player** | Mini and big player move as one panel, with covers that fly between screens and a full-screen animated canvas. |
-| **Home and Library** | Top Picks, Made for You Mix, Most Played, and a Liked Music hero in the style of Apple Music. |
-| **Lyrics** | Word-by-word highlighting with a new engine and the LiquidFlow effect. |
-| **Automix** | Beat-matched transitions with better tempo and cue detection. |
-| **Look** | Liquid Glass controls, a lighter Frosted Glass mode, and 10 accent colors. |
-| **Queue** | Apple Music–style queue with an Add Songs popup and live search. |
-| **Offline** | Downloads, animated covers and browse data stay available without a connection. |
-| **Speed** | Disk caching and sensible first-run defaults for quicker loading. |
-| **Album pages** | Apple Music–style layout with genre and year, an inline MORE on the description, and a footer with the full release date, song count, runtime and ℗ line. |
+> **Build availability:** this repository does not have a published VELORA APK release yet. The Releases page will contain installable builds only after the VELORA build pipeline and its required private build dependency and signing configuration are available. Do not install an APK from an unrelated repository and assume it is an official VELORA build.
 
 ---
 
 ## Download
 
-1. Open the [latest release](https://github.com/rezapranata089-bit/Zenith/releases/latest).
-2. Download the APK file.
-3. Open it and allow "Install unknown apps" if Android asks.
+**[Open VELORA Releases](https://github.com/dks019733-ship-it/VELORA/releases)**
 
-| | |
-| --- | --- |
-| **Android** | 8.0 or newer |
-| **Architecture** | arm64, armv7 |
-| **Updates** | Checked inside the app |
+When a release is published:
 
-Past versions and their changes are listed in [Releases](https://github.com/rezapranata089-bit/Zenith/releases).
+1. Open the Releases page above.
+2. Choose the latest non-draft VELORA release.
+3. Download the APK matching your device. Most modern Android phones use **arm64-v8a**; use the universal APK if one is provided and you are unsure.
+4. Open the downloaded APK. If Android asks, allow your browser or file manager to install unknown apps.
+5. Review the package installer and confirm installation.
+
+VELORA currently retains the existing Android application ID `com.zeux.zenith` to preserve the upgrade path from the existing codebase. A release must also be signed with the same established signing key to update an already-installed build. If Android reports a signature conflict, do not uninstall your existing app until you have confirmed your data is backed up and the release signing identity is correct.
+
+### Current release status
+
+- No public VELORA release has been published yet.
+- APK installation and in-app update have not been verified on a physical device.
+- The project requires an authorized checkout of its private `private/applemusicblur` build dependency.
+- Production release publishing also requires the project's existing Android signing keystore to be configured securely in GitHub Actions.
 
 ---
+
+## Product direction
+
+VELORA is being developed as a **Premium Music Player**. Its visual direction is dark luxury: near-black and charcoal surfaces, restrained metallic-silver accents, deliberate typography, clear artwork presentation and purposeful motion.
+
+The redesign is incremental. Existing playback, queue, lyrics, library, downloads, navigation, accessibility and update behavior should be preserved unless testing identifies a concrete defect.
+
+## Screenshots
+
+The screenshots previously stored in this repository show the older Zenith interface and are not presented here as current VELORA screens. Updated screenshots will be added after the redesigned app has been built and captured on supported Android devices. This avoids showing mockups or outdated screens as shipped functionality.
 
 ## Features
 
-<details open>
-<summary><b>Playback</b></summary>
+The inherited codebase includes functionality in these areas. Availability in a distributable VELORA build remains subject to dependency access and verification:
 
-- Search, browse and play anything on YouTube Music.
-- Hi-Res lossless audio (FLAC/ALAC) from a configured module source, with YouTube Music as fallback.
-- Gapless playback with true crossfade, adjustable from 0 to 12 seconds.
-- Automix (Beta): DJ-style transitions with beat-matching and tempo-stretching.
-- Offline downloads with embedded metadata, and a local music library.
-- Bit-perfect USB output to a USB DAC at each track's own sample rate and bit depth. Thanks to [Mornye](https://github.com/mornyeapp/Mornye) for the reference.
+- Music discovery and playback
+- Queue management and playback controls
+- Lyrics and synchronized lyric presentation
+- Local library and downloaded media
+- Album artwork and artist/album browsing
+- Equalizer and audio processing
+- Playback preferences and interface customization
 
-</details>
+See the source tree and release notes for the implementation and verified scope of each release. Do not assume every integration is available in every build.
 
-<details open>
-<summary><b>Look and feel</b></summary>
+## Development
 
-- Apple Music style with squircle shapes and a choice of accent colors.
-- Liquid Glass controls, plus a lighter Frosted Glass mode.
-- Mini player and big player share one panel, and covers fly between screens.
-- Animated album canvas and a theme that follows the album artwork.
-- Album pages in the Apple Music style: genre and year under the title, a compact description, clean track rows, and a footer with release date, song count, runtime and copyright line (looked up from the iTunes catalogue).
+### Main repository
 
-</details>
+`https://github.com/dks019733-ship-it/VELORA`
 
-<details open>
-<summary><b>Lyrics</b></summary>
+The `main` branch is the primary integration branch.
 
-- Word-synced lyrics with the MOTION engine and the LiquidFlow effect, a smooth word sweep that flows with the music.
-- The LiquidFlow effect is inspired by [Mochy Music](https://github.com/realidkroo/Mochy-Music) by [realidkroo](https://github.com/realidkroo).
-- Apple Music–style lyrics animation, credit to [binimum](https://github.com/binimum/am-lyrics).
-- Providers: [lrc.red](https://lrc.red), [BiniLyrics](https://github.com/binimum), [BetterLyrics](https://github.com/better-lyrics/better-lyrics), [PaxSenix](https://lyrics.paxsenix.org), [LyricsPlus](https://github.com/ibratabian17/YouLyPlus), [SimpMusic](https://github.com/maxrave-dev/SimpMusic), [Unison](https://unison.boidu.dev), [Megalobiz](https://www.megalobiz.com), [KuGou](https://www.kugou.com), [LRCLIB](https://lrclib.net), [Musixmatch](https://www.musixmatch.com) and [Genius](https://genius.com).
+### Build prerequisites
 
-</details>
+- Android Studio / Android SDK
+- JDK 17
+- Android NDK `27.0.12077973`
+- CMake `3.22.1`
+- Rust toolchain with `aarch64-linux-android` and `armv7-linux-androideabi` targets
+- Authorized access to the private `private/applemusicblur` submodule
+- Existing release signing keystore for production APKs
 
-<details open>
-<summary><b>Accounts and connections</b></summary>
+The private submodule is a required dependency in the current Gradle settings. Do not remove the dependency check or substitute an empty module to make configuration appear successful.
 
-- Sign in with Google for personalized content.
-- Spotify integration for your playlists and Liked Songs.
-- Discord Rich Presence, plus scrobbling to Last.fm and ListenBrainz.
-- Listen Together for listening in sync with friends.
-- Pluggable module sources you can add, edit and test.
+### CI / APK publishing
 
-</details>
+The [Build APK workflow](https://github.com/dks019733-ship-it/VELORA/actions/workflows/build-apk.yml) runs for pushes to supported branches and for version tags.
 
-<details open>
-<summary><b>Controls</b></summary>
+Repository maintainers must configure the required GitHub Actions secrets securely:
 
-- Separate audio quality for Wi-Fi and mobile data.
-- Playback speed from 0.5× to 2.0×, skip silence, sleep timer and system equalizer.
-- Stats for nerds: codec, bit depth and sample rate on the player screen.
+- `PRIVATE_MODULE_TOKEN` — read access to the required private submodule.
+- `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and optionally `KEY_PASSWORD` — the established Android release signing identity.
 
-</details>
+Never commit the keystore, passwords, access tokens or API secrets to the repository. A build without the established signing key must not be distributed as an update for an existing installation.
 
----
+For a versioned release, publish a version tag such as `v1.0.0` only after the version, signing identity, build and device tests have been reviewed. The workflow attaches APKs to the GitHub Release.
 
-## What's different from BitChord
+## Compatibility and update identity
 
-Zenith is my personal fork of [BitChord](https://github.com/kushagrasinghx/BitChord), rebuilt as an Android-only app with its own identity, interface and release pipeline.
+The existing Android application ID is retained as `com.zeux.zenith` for compatibility with the inherited installation. Internal Kotlin namespaces and dependency identifiers may still contain the original project name; they are not automatically user-facing branding and should not be renamed mechanically.
 
----
+## Credits and license
 
-## Community
+VELORA is a continuation of the open-source Zenith codebase, which in turn builds on [BitChord](https://github.com/kushagrasinghx/BitChord). The original authors, upstream contributors and third-party libraries remain credited in the source and their respective license notices. Their work is not represented as VELORA-authored work.
 
-Join the discussion, share feedback or ask for help on [r/ZenithMusic](https://www.reddit.com/r/ZenithMusic/s/gN6chb7onR). Bug reports and feature requests are still welcome as [GitHub issues](../../issues).
-
----
-
-## Support
-
-<p align="center">
-  Zenith is free and developed independently.<br>
-  If it is useful to you, your support helps cover the time and effort that go into maintaining and improving it. Thank you! 💜
-</p>
-
-<p align="center">
-  <a href="https://ko-fi.com/zeuxxi"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&amp;logo=kofi&amp;logoColor=white" alt="Support on Ko-fi" /></a>
-  <a href="https://sociabuzz.com/zeuxxi/tribe"><img src="https://img.shields.io/badge/SociaBuzz-263238?style=for-the-badge&amp;logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAYAgMAAACHJTXlAAAADFBMVEUAAAB8yEItoOb///9hFo4NAAAAAXRSTlMAQObYZgAAAG5JREFUeNoFwaENwlAABcDjtSRITBWmmioMugrNCCzALoyAJEyAZJQKHKaGpCTNhzvUhDWhJ5YIM3EcbyqdXZeFQVs1m7Mq4iT9oxwS7bcWXsRwmdXPffMp0XjK6HedMisGmtzFe1WEdhIMsCUU/qvsHKceSZ1CAAAAAElFTkSuQmCC" alt="Support on SociaBuzz" /></a>
-  <a href="https://paypal.me/zeuxxi"><img src="https://img.shields.io/badge/PayPal-0070BA?style=for-the-badge&amp;logo=paypal&amp;logoColor=white" alt="Support on PayPal" /></a>
-</p>
-
-<p align="center">
-  <sub>🌍 Ko-fi, SociaBuzz and PayPal for supporters worldwide</sub>
-</p>
-
-<details>
-<summary align="center">Donate with PayPal</summary>
-<p align="center">
-  <img src="assets/paypal-qr.png" width="260" alt="PayPal donation QR code" />
-</p>
-</details>
-
----
-
-## Credits
-
-Zenith is built on top of [BitChord](https://github.com/kushagrasinghx/BitChord) by [kushagrasinghx](https://github.com/kushagrasinghx) and its contributors. Thank you for the foundation.
-
-- **Canvas:** [Boidu](https://github.com/boidushya/artwork.boidu.dev) and [m8tec](https://github.com/m8tec/apple-music-animated-artworks).
-- **LiquidFlow** lyric effect: inspired by [Mochy Music](https://github.com/realidkroo/Mochy-Music) by [realidkroo](https://github.com/realidkroo).
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=rezapranata089-bit%2FZenith&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rezapranata089-bit/Zenith&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rezapranata089-bit/Zenith&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rezapranata089-bit/Zenith&type=date&legend=top-left" />
- </picture>
-</a>
-
-<div align="center">
-  <sub>Star the repo if you like Zenith, thank you!</sub>
-</div>
-
----
+This project retains the **GNU General Public License v3.0**. See [LICENSE](LICENSE) and the applicable third-party notices for redistribution requirements.
 
 ## Disclaimer
 
-<details open>
-<summary><b>Legal notice</b></summary>
-
-Zenith is an independent third-party audio player. It is **not** associated with Google LLC, YouTube Music, Deezer, Telegram, or any of their parent companies.
-
-- **No media hosting**: Zenith does not host or upload copyrighted music. It only acts as an interface to local storage or to public and user-authenticated APIs.
-- **Fair use**: made for personal, research and educational purposes. You are responsible for following your local copyright laws and the YouTube Terms of Service.
-- **No guarantees**: features may stop working if third-party platforms change their rules.
-
-</details>
-
-## License
-
-Licensed under the **GNU GPL v3.0**. See [LICENSE](LICENSE). Anyone distributing copies must provide the source code under the same license.
+VELORA is an independent third-party music player and is not affiliated with or endorsed by YouTube, YouTube Music, Google or other media platforms. Access to third-party services may change, and users are responsible for complying with applicable terms and copyright laws.
