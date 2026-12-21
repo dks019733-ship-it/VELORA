@@ -177,7 +177,7 @@
                     android:endX="698"
                     android:endY="20"
                     android:type="linear">
-                    <item android:color="#66FFC2CE" android:offset="0.0" />
+                    <item android:color="#66DCE2EC" android:offset="0.0" />
                     <item android:color="#B3FFFFFF" android:offset="0.5" />
                     <item android:color="#FFFFFFFF" android:offset="1.0" />
                 </gradient>
@@ -190,7 +190,7 @@
                     android:endY="20"
                     android:type="linear">
                     <item android:color="#99FFFFFF" android:offset="0.0" />
-                    <item android:color="#D9FFEEF1" android:offset="0.4" />
+                    <item android:color="#D9E8EBF2" android:offset="0.4" />
                     <item android:color="#F2FFFFFF" android:offset="0.7" />
                     <item android:color="#FFFFFFFF" android:offset="1.0" />
                 </gradient>
