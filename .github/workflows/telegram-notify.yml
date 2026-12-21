@@ -91,6 +91,11 @@ jobs:
           FORK_URL: ${{ github.event.forkee.html_url }}
         run: |
           set -eu
+          if [ -z "${TG_BOT_TOKEN:-}" ] || [ -z "${TG_CHAT_ID:-}" ]; then
+            echo "::notice::Skipping Telegram notification because TG_BOT_TOKEN or TG_CHAT_ID is not configured."
+            exit 0
+          fi
+
           NL=$'\n'
           TAB=$'\t'
 
