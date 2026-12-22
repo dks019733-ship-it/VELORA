@@ -24,12 +24,12 @@ gradle.startParameter.isParallelProjectExecutionEnabled = true
 include(":shared")
 include(":sharedUi")
 
-// Closed-source renderer: a git submodule on a private repo.
+// Optional Apple Music blur renderer.
+// Public VELORA checkouts must remain buildable without the private reference repo.
+// app/build.gradle.kts adds the project dependency only when this module is present.
 if (file("private/applemusicblur/build.gradle.kts").exists()) {
     include(":applemusicblur")
     project(":applemusicblur").projectDir = file("private/applemusicblur")
-} else {
-    throw GradleException("Project configuration failed.")
 }
 
 include(":app")
