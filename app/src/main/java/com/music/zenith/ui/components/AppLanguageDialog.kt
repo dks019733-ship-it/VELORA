@@ -42,20 +42,17 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import java.util.Locale
 
-/** Language tag paired with its display-name string.
- *
- * Tags carry a region (`zh-CN` / `zh-TW`, not bare `zh-Hans` / `zh-Hant`):
- * Android Views understand script qualifiers (`values-b+zh+Hant`) but the
- * shared Compose resources only match language + region, so a region-less
- * script tag shows Traditional in Settings and Simplified on the player.
- * [LocaleTags.normalizeAppTag] maps both forms to the same script downstream.
- */
+/** Language tag paired with its display-name string. */
 data class AppLanguage(val tag: String, val nameRes: Int)
 
+/**
+ * Only expose languages whose Android and shared Compose catalogues are complete.
+ * Thai and English are the VELORA launch languages; Thai will be added after its
+ * full catalogue and parity tests are complete. Incomplete inherited Zenith
+ * translations must not be selectable because they cause mixed-language UI.
+ */
 val SUPPORTED_LANGUAGES = listOf(
     AppLanguage("en", R.string.english),
-    AppLanguage("id", R.string.indonesian),
-    AppLanguage("ko", R.string.korean),
 )
 
 fun languageDisplayNameRes(languageTag: String): Int {
@@ -84,7 +81,6 @@ fun AppLanguageDialog(
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val shape = RoundedCornerShape(ALERT_CORNER)
     val motion = rememberMacOSPopupState(onClosed = onDismiss)
-    // Full script tag (zh-Hant / zh-Hans preserved); legacy bare "zh" reads as Simplified.
     val currentLanguage = com.music.zenith.data.LocaleTags.normalizeAppTag(
         AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag()
             ?: Locale.getDefault().toLanguageTag(),
@@ -107,8 +103,6 @@ fun AppLanguageDialog(
                 .macOSPopupMotion(motion)
                 .clip(shape)
                 .alertSurface(hazeState, frosted = true, shape = shape)
-                // Swallows the tap before it reaches the scrim behind, so
-                // touching the card itself never dismisses it.
                 .clickable(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() },
@@ -143,10 +137,6 @@ fun AppLanguageDialog(
                 )
             }
 
-            // Capped and scrolled rather than laid out at full height, same as
-            // [TranslationLanguageDialog] — sixteen rows is short enough not
-            // to need that dialog's filter field, but still taller than the
-            // card should get to stay centred on a phone.
             LazyColumn(modifier = Modifier.heightIn(max = LANGUAGE_LIST_MAX_HEIGHT)) {
                 items(SUPPORTED_LANGUAGES, key = { it.tag }) { language ->
                     AlertRule()
