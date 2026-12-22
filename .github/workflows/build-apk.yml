@@ -109,6 +109,12 @@ jobs:
           command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
           echo "ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.0.12077973" >> "$GITHUB_ENV"
 
+      - name: Run production unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testProdReleaseUnitTest --stacktrace \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8"
+
       - name: Build release APK
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
