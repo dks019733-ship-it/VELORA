@@ -109,6 +109,11 @@ jobs:
           command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
           echo "ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.0.12077973" >> "$GITHUB_ENV"
 
+      - name: Build host Rust DSP for JVM tests
+        run: |
+          cargo build --manifest-path native/zenith_dsp/Cargo.toml --release
+          echo "JAVA_TOOL_OPTIONS=-Djava.library.path=$GITHUB_WORKSPACE/native/zenith_dsp/target/release" >> "$GITHUB_ENV"
+
       - name: Run production unit tests
         run: |
           chmod +x gradlew
