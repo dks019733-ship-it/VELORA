@@ -212,7 +212,7 @@
     <string name="top_genres">ประเภทยอดนิยม</string>
     <string name="cancel_all">ยกเลิกทั้งหมด</string>
     <string name="language">ภาษา</string>
-    <string name="crash_title">Zenith หยุดทำงานเนื่องจากข้อผิดพลาด</string>
+    <string name="crash_title">VELORA หยุดทำงานเนื่องจากข้อผิดพลาด</string>
     <string name="crash_subtitle">คัดลอกรายงานและส่งไปยังนักพัฒนา อธิบายสิ่งที่คุณทำก่อนเกิดอุบัติเหตุด้วย</string>
     <string name="crash_cause">สาเหตุ</string>
     <string name="crash_location">ตำแหน่งข้อผิดพลาด</string>
@@ -268,7 +268,7 @@
     <string name="crash_open_files">เปิดไฟล์</string>
     <string name="crash_heap_fmt">%1$s ของ %2$s (%3$s)</string>
     <string name="app_language">ภาษาของแอป</string>
-    <string name="app_language_description">เลือกภาษาที่ Zenith ใช้</string>
+    <string name="app_language_description">เลือกภาษาที่ VELORA ใช้</string>
     <string name="thai">ไทย</string>
     <string name="english">อังกฤษ</string>
 
@@ -381,7 +381,7 @@
     <string name="square_video_covers_subtitle">แสดงมิวสิกวิดีโอทั้งหมดเป็นสี่เหลี่ยมจัตุรัส ในรายการ การ์ดและเครื่องเล่น</string>
     <string name="equalizer">อีควอไลเซอร์</string>
     <string name="equalizer_subtitle">โทน เจ็ดแบนด์และความสมดุล</string>
-    <string name="equalizer_footer">กำหนดรูปร่างเสียงภายใน Zenith ก่อนที่จะเข้าสู่ระบบ</string>
+    <string name="equalizer_footer">กำหนดรูปร่างเสียงภายใน VELORA ก่อนที่จะเข้าสู่ระบบ</string>
     <string name="equalizer_dynamic">ไดนามิก</string>
     <string name="equalizer_manual">แมนนวล</string>
     <string name="equalizer_tone">โทน</string>
@@ -409,7 +409,7 @@
     <string name="equalizer_bitstream_footer">อีควอไลเซอร์ใช้งานได้กับเสียงที่ถอดรหัส แทร็กนี้ถูกส่งผ่านในรูปแบบบิตสตรีมเพื่อให้อุปกรณ์ของคุณถอดรหัส ดังนั้นจึงไม่มีตัวอย่างให้กรองที่นี่</string>
     <string name="system_equalizer">อีควอไลเซอร์ของระบบ</string>
     <string name="system_equalizer_subtitle">แผงอุปกรณ์ของคุณ</string>
-    <string name="system_equalizer_footer">ทำงานหลังจาก Zenith\&apos;s ในเซสชันเสียงทั้งหมด การใช้ทั้งสองอย่างจะใช้ทั้งสองอย่าง</string>
+    <string name="system_equalizer_footer">ทำงานหลังจาก VELORA\&apos;s ในเซสชันเสียงทั้งหมด การใช้ทั้งสองอย่างจะใช้ทั้งสองอย่าง</string>
     <string name="eq_preset_flat">แบน</string>
     <string name="eq_preset_acoustic">อะคูสติก</string>
     <string name="eq_preset_bass_boost">เพิ่มเสียงเบส</string>
@@ -513,7 +513,7 @@
     <string name="glass_preset_import_full">รายการที่ตั้งไว้ล่วงหน้าเต็ม</string>
     <string name="glass_preset_paste">Paste</string>
     <string name="glass_preset_default">Default</string>
-    <string name="glass_preset_default_subtitle">แก้วเริ่มต้นของ Zenith</string>
+    <string name="glass_preset_default_subtitle">แก้วเริ่มต้นของ VELORA</string>
 
     <string name="glass_section_color">Blur &amp; สี</string>
     <string name="glass_section_refraction">การหักเหของแสง</string>
@@ -655,10 +655,10 @@
     <string name="high_performance_active">%1$d Hz ที่ร้องขอ Android อาจลดระดับลงเมื่อจำเป็น</string>
     <string name="refresh_rate">อัตราการรีเฟรช</string>
     <string name="high_performance_before_enabling">ก่อนเปิดใช้งาน</string>
-    <string name="high_performance_battery_warning">ขั้นแรกให้ตั้งค่าการใช้งานแบตเตอรี่ของ Zenith เป็นไม่จำกัด อัตราการรีเฟรชที่สูงขึ้นจะใช้แบตเตอรี่, CPU และ GPU มากขึ้นและอาจทำให้อุปกรณ์ของคุณอุ่นขึ้น</string>
+    <string name="high_performance_battery_warning">ขั้นแรกให้ตั้งค่าการใช้งานแบตเตอรี่ของ VELORA เป็นไม่จำกัด อัตราการรีเฟรชที่สูงขึ้นจะใช้แบตเตอรี่, CPU และ GPU มากขึ้นและอาจทำให้อุปกรณ์ของคุณอุ่นขึ้น</string>
     <string name="open_battery_settings">เปิดการตั้งค่าแบตเตอรี่</string>
     <string name="enable_high_performance_title">เปิดใช้งานโหมดประสิทธิภาพสูงหรือไม่</string>
-    <string name="enable_high_performance_confirmation">เปิดใช้งานเฉพาะเมื่อตั้งค่าการใช้แบตเตอรี่ของ Zenith เป็นไม่จำกัด Android ยังสามารถจำกัดอัตราการรีเฟรชได้เมื่ออุปกรณ์ร้อนหรือพลังงานต่ำ</string>
+    <string name="enable_high_performance_confirmation">เปิดใช้งานเฉพาะเมื่อตั้งค่าการใช้แบตเตอรี่ของ VELORA เป็นไม่จำกัด Android ยังสามารถจำกัดอัตราการรีเฟรชได้เมื่ออุปกรณ์ร้อนหรือพลังงานต่ำ</string>
     <string name="enable">เปิดใช้งาน</string>
     <string name="not_yet">ยังไม่ใช่</string>
     <string name="activity">กิจกรรม</string>
@@ -669,7 +669,7 @@
     <string name="activity_playing">กำลังเล่น</string>
     <string name="activity_watching">กำลังรับชม</string>
     <string name="add_addon">เพิ่มส่วนเสริม</string>
-    <string name="add_addon_detail">ชี้ Zenith ที่เซิร์ฟเวอร์เสริมที่คุณโฮสต์หรือได้รับลิงก์ไปยัง</string>
+    <string name="add_addon_detail">ชี้ VELORA ที่เซิร์ฟเวอร์เสริมที่คุณโฮสต์หรือได้รับลิงก์ไปยัง</string>
     <string name="add_to_queue">เพิ่มลงในคิว</string>
     <string name="after_this_song">หลังจากเพลงนี้</string>
     <string name="always_on">เปิดเสมอ</string>
@@ -736,7 +736,7 @@
     <string name="discord_presence_footer">การ์ดจะอัปเดตเมื่อแทร็ก ตำแหน่ง หรือสถานะการเล่นเปลี่ยนแปลง มันจะชัดเจนเมื่อการเล่นหยุดลง</string>
     <string name="discord_show_audio_quality">แสดงคุณภาพเสียง</string>
     <string name="discord_show_audio_quality_subtitle">ข้อมูลจำเพาะความละเอียดสูง ไม่สูญเสียคุณภาพ และ Dolby บนการ์ดการแสดงตน</string>
-    <string name="discord_sign_in_footer">การลงชื่อเข้าใช้จะเปิดหน้าเข้าสู่ระบบของ Discord ไม่มีสิ่งใดถูกพิมพ์ลงใน Zenith</string>
+    <string name="discord_sign_in_footer">การลงชื่อเข้าใช้จะเปิดหน้าเข้าสู่ระบบของ Discord ไม่มีสิ่งใดถูกพิมพ์ลงใน VELORA</string>
     <string name="discord_token">โทเค็น Discord</string>
     <string name="discord_token_description">วางโทเค็นบัญชี Discord ของคุณ มันจะถูกเข้ารหัสบนอุปกรณ์นี้และส่งไปที่ Discord เท่านั้น</string>
     <string name="discord_token_rejected">Discord ปฏิเสธโทเค็นนั้น</string>
@@ -808,7 +808,7 @@
     <string name="shared_link">แชร์ลิงก์</string>
     <string name="opened_file">เปิดไฟล์</string>
     <string name="radio_started">%1$s วิทยุเริ่มแล้ว</string>
-    <string name="saved_to_zenith_folder">บันทึกลงในเพลง/Zenith</string>
+    <string name="saved_to_zenith_folder">บันทึกลงในเพลง/VELORA</string>
     <string name="nothing_downloading">ไม่มีอะไรดาวน์โหลด</string>
     <string name="nothing_to_explore">ไม่มีอะไรให้สำรวจตอนนี้</string>
 
@@ -898,7 +898,7 @@
     <string name="max_delay_subtitle">ความล่าช้าในการเลื่อนสูงสุดในไม่กี่วินาที</string>
     <string name="min_song_duration">ระยะเวลาเพลงขั้นต่ำ</string>
     <string name="min_song_duration_subtitle">เพลงที่สั้นกว่าจะไม่ scrobble</string>
-    <string name="addon_url_description">วาง URL ของ addon ไม่ว่าจะเป็น root หรือ manifest.json Zenith อ่านสิ่งที่สามารถค้นหาและสตรีมได้ จากนั้นขอให้ติดตามผ่าน HTTP ธรรมดา</string>
+    <string name="addon_url_description">วาง URL ของ addon ไม่ว่าจะเป็น root หรือ manifest.json VELORA อ่านสิ่งที่สามารถค้นหาและสตรีมได้ จากนั้นขอให้ติดตามผ่าน HTTP ธรรมดา</string>
     <string name="monthly_listeners">%1$s ผู้ฟังรายเดือน</string>
     <string name="name">Name</string>
     <string name="no_playlists_yet">ยังไม่มีเพลย์ลิสต์ ใช้แถวด้านบนเพื่อสร้าง</string>
@@ -961,7 +961,7 @@
     <string name="sleep_timer_custom">กำหนดเอง</string>
     <string name="start_sleep_timer">เริ่มจับเวลา</string>
     <string name="sources_no_lossless">ไม่มีแหล่งที่มาใดที่เปิดใช้งานสามารถให้เสียงแบบไม่สูญเสียข้อมูลได้ เพิ่มส่วนเสริมเพื่อเล่นไฟล์แบบไม่สูญเสียโดยไม่ต้องแปลงรหัส</string>
-    <string name="sources_order_footer">หากแหล่งที่มาไม่มีแทร็กหรือไม่สามารถเข้าถึงได้ Zenith จะพยายามติดตามแทร็กถัดไป แหล่งที่มาที่อยู่เหนือ YouTube สามารถแทนที่การบันทึกได้เมื่อส่งคืนเวอร์ชันที่ดีกว่า</string>
+    <string name="sources_order_footer">หากแหล่งที่มาไม่มีแทร็กหรือไม่สามารถเข้าถึงได้ VELORA จะพยายามติดตามแทร็กถัดไป แหล่งที่มาที่อยู่เหนือ YouTube สามารถแทนที่การบันทึกได้เมื่อส่งคืนเวอร์ชันที่ดีกว่า</string>
     <string name="sources_order_header">แหล่งที่มา ลองตามลำดับนี้</string>
     <string name="sources_quality_capped">การเชื่อมต่อนี้ตั้งค่าไว้ต่ำกว่าคุณภาพสูง ดังนั้นสตรีมจึงถูกแปลงรหัสให้พอดีกับขีดจำกัดนั้น การดาวน์โหลดจะไม่ได้รับผลกระทบ</string>
     <string name="jiosaavn_mismatch_warning">อาจตรงกับเวอร์ชันของเพลงที่ไม่ถูกต้อง เปิดใช้งานด้วยความเสี่ยงของคุณเอง</string>
@@ -1068,7 +1068,7 @@
     <string name="lyrics_share_description">ท่อนที่คุณเลือกวางบนการ์ดที่มีหน้าปก</string>
     <string name="lyrics_share_story">ทำให้มันกลายเป็นเรื่องราว</string>
     <string name="lyrics_share_story_revert">กลับไปที่การ์ด</string>
-    <string name="lyrics_share_show_logo">แสดงโลโก้ Zenith</string>
+    <string name="lyrics_share_show_logo">แสดงโลโก้ VELORA</string>
     <string name="lyrics_share_show_quality">แสดงคุณภาพเสียง</string>
     <string name="lyrics_share_hi_res" translatable="false">Hi-Res Lossless</string>
     <string name="lyrics_share_video">วิดีโอ</string>
@@ -1088,7 +1088,7 @@
     <string name="not_enough_this_month">เล่นอีกสองสามเพลงในเดือนนี้เพื่อปลดล็อคการเล่นซ้ำของคุณ</string>
     <string name="not_enough_this_week">เล่นเพลงเพิ่มอีกสองสามเพลงในสัปดาห์นี้เพื่อปลดล็อคการเล่นซ้ำของคุณ</string>
     <string name="replay_across">ข้าม</string>
-    <string name="replay_empty_description">ฟังอีกหน่อย แล้ว Zenith จะเปลี่ยนประวัติศาสตร์ของคุณให้เป็นรีเพลย์</string>
+    <string name="replay_empty_description">ฟังอีกหน่อย แล้ว VELORA จะเปลี่ยนประวัติศาสตร์ของคุณให้เป็นรีเพลย์</string>
     <string name="replay_habits_middle">จาก</string>
     <string name="replay_habits_start">คุณสำรวจ</string>
     <string name="replay_hours_across">%1$s ชั่วโมง</string>
@@ -1144,7 +1144,7 @@
     <string name="webdav_subtitle">Music บนเซิร์ฟเวอร์ของคุณ</string>
     <string name="webdav_not_configured">เชื่อมต่อเซิร์ฟเวอร์ภายใต้แหล่งที่มา</string>
     <string name="webdav_empty">ไม่พบไฟล์เสียงบนเซิร์ฟเวอร์ WebDAV ตรวจสอบ URL ในการตั้งค่า</string>
-    <string name="webdav_description">ชี้ Zenith ไปที่โฟลเดอร์เพลง WebDAV — ไดเร็กทอรี Nextcloud Music ของคุณหรือเซิร์ฟเวอร์ใดๆ ที่พูด WebDAV</string>
+    <string name="webdav_description">ชี้ VELORA ไปที่โฟลเดอร์เพลง WebDAV — ไดเร็กทอรี Nextcloud Music ของคุณหรือเซิร์ฟเวอร์ใดๆ ที่พูด WebDAV</string>
 
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">ตัดการเชื่อมต่อ</string>
@@ -1161,7 +1161,7 @@
     <string name="smb_subtitle">เพลงในการแชร์ไฟล์</string>
     <string name="smb_not_configured">เชื่อมต่อการแชร์ภายใต้แหล่งที่มา</string>
     <string name="smb_empty">ไม่พบไฟล์เสียงใน SMB แบ่งปัน ตรวจสอบเซิร์ฟเวอร์ในแหล่งที่มา</string>
-    <string name="smb_description">ชี้ Zenith ไปที่โฟลเดอร์เพลงที่แชร์ — NAS หรือ Windows แชร์ SMB ที่พูดได้</string>
+    <string name="smb_description">ชี้ VELORA ไปที่โฟลเดอร์เพลงที่แชร์ — NAS หรือ Windows แชร์ SMB ที่พูดได้</string>
     <string name="smb_server_hint">nas.local หรือ 192.168.1.10:4445</string>
     <string name="smb_share_hint">แชร์ชื่อ เช่น เพลง</string>
     <string name="smb_folder_hint">โฟลเดอร์ภายในการแชร์ เช่น สื่อ/เพลง (อุปกรณ์เสริม)</string>
@@ -1213,7 +1213,7 @@
     <string name="replay_section_artists">ศิลปินยอดนิยมของคุณของ %1$s</string>
     <string name="replay_section_songs">เพลงยอดนิยมของคุณของ %1$s</string>
     <string name="replay_section_albums">อัลบั้มยอดนิยมของคุณของ %1$s</string>
-    <string name="counted_on_device_with_zenith">นับบนอุปกรณ์นี้ด้วย Zenith</string>
+    <string name="counted_on_device_with_zenith">นับบนอุปกรณ์นี้ด้วย VELORA</string>
     <string name="this_month">เดือนนี้</string>
     <string name="replay_this_week">สัปดาห์นี้</string>
     <string name="this_year">ปีนี้</string>
@@ -1268,7 +1268,7 @@
     <string name="listen_together_code">รหัสปาร์ตี้</string>
     <string name="listen_together_code_footer">อ่านออกหรือส่งไป O และฉันไม่ได้ใช้ ดังนั้น “oh” จึงเป็นศูนย์เสมอ</string>
     <string name="copy_code">คัดลอกรหัส</string>
-    <string name="listen_together_share_text">ฟังกับฉันใน Zenith — รหัสปาร์ตี้ %1$s</string>
+    <string name="listen_together_share_text">ฟังกับฉันใน VELORA — รหัสปาร์ตี้ %1$s</string>
     <string name="listen_together_now_playing">กำลังเล่นอยู่</string>
     <string name="listen_together_nothing_playing">ยังไม่มีอะไรเล่นเลย</string>
     <string name="listen_together_listening">กำลังฟัง · %1$d ของ %2$d</string>
@@ -1305,7 +1305,7 @@
     <string name="listen_together_custom_server_dialog_message">ปาร์ตี้นี้โฮสต์บนเซิร์ฟเวอร์ภายนอก:\n\n%1$s\n\nคุณต้องการสลับเซิร์ฟเวอร์ปาร์ตี้ของคุณและเข้าร่วมปาร์ตี้ %2$s หรือไม่?</string>
     <string name="listen_together_custom_server_switch_and_join">สลับและเข้าร่วม</string>
     <string name="listen_together_official_server_dialog_title">เปลี่ยนเป็นเซิร์ฟเวอร์อย่างเป็นทางการหรือไม่?</string>
-    <string name="listen_together_official_server_dialog_message">ปาร์ตี้นี้โฮสต์บนเซิร์ฟเวอร์ Zenith อย่างเป็นทางการ\n\nคุณต้องการเปลี่ยนกลับไปใช้เซิร์ฟเวอร์อย่างเป็นทางการและเข้าร่วมปาร์ตี้ %1$s หรือไม่?</string>
+    <string name="listen_together_official_server_dialog_message">ปาร์ตี้นี้โฮสต์บนเซิร์ฟเวอร์ VELORA อย่างเป็นทางการ\n\nคุณต้องการเปลี่ยนกลับไปใช้เซิร์ฟเวอร์อย่างเป็นทางการและเข้าร่วมปาร์ตี้ %1$s หรือไม่?</string>
 
     <string name="listen_together_ping">%1$d มิลลิวินาที</string>
     <string name="listen_together_server_offline_dash">—</string>
@@ -1343,8 +1343,8 @@
 
     <string name="bit_perfect_output">เอาต์พุตบิตที่สมบูรณ์แบบ</string>
     <string name="bit_perfect_bypassed_footer">บิตที่สมบูรณ์แบบ เอาต์พุตพร้อมแล้ว ดังนั้นการตั้งค่าที่ซีดจางจึงถูกข้ามไปและไม่มีการร้องขอเวอร์ชัน Dolby Atmos โดยจะทำงานอีกครั้งเมื่อ DAC ถูกตัดการเชื่อมต่อหรือปิดโหมด</string>
-    <string name="bit_perfect_sheet_warning">ส่งแทร็กไปยัง DAC ไม่เปลี่ยนแปลง อีควอไลเซอร์, การทำให้เป็นมาตรฐานของความดัง, ครอสเฟด, ออโต้มิกซ์, ความเร็วในการเล่น และระดับเสียงของ Zenith จะถูกข้ามไป</string>
-    <string name="bit_perfect_mode_off_subtitle">เสียงผ่านมิกเซอร์ของ Android และเอฟเฟกต์ของ Zenith</string>
+    <string name="bit_perfect_sheet_warning">ส่งแทร็กไปยัง DAC ไม่เปลี่ยนแปลง อีควอไลเซอร์, การทำให้เป็นมาตรฐานของความดัง, ครอสเฟด, ออโต้มิกซ์, ความเร็วในการเล่น และระดับเสียงของ VELORA จะถูกข้ามไป</string>
+    <string name="bit_perfect_mode_off_subtitle">เสียงผ่านมิกเซอร์ของ Android และเอฟเฟกต์ของ VELORA</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 เปิด DAC ที่อัตราและความลึกบิตของแต่ละแทร็ก โดยไม่ต้องมิกซ์หรือสุ่มตัวอย่างใหม่</string>
     <string name="bit_perfect_requires_android_14">ต้องใช้ Android 14 หรือใหม่กว่า</string>
@@ -1352,13 +1352,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">สำหรับเครื่องเล่นเพลงที่มี DAC ของตัวเอง เปิดเอาต์พุตหูฟังหรือสายเฉพาะตามอัตราของแต่ละแทร็ก ไม่ใช่ทุกอุปกรณ์ที่ได้รับโหมดพิเศษ</string>
     <string name="bit_perfect_requires_android_8_1">ต้องใช้ Android 8.1 หรือใหม่กว่า</string>
     <string name="bit_perfect_mode_usb_direct">USB DAC (ไดรเวอร์โดยตรง)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Zenith ขับเคลื่อน DAC เองบน Android เวอร์ชันใดก็ได้ และตั้งค่าระดับเสียงบน DAC ขออนุญาต USB สามารถดังกว่าเอาต์พุตปกติมาก</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">VELORA ขับเคลื่อน DAC เองบน Android เวอร์ชันใดก็ได้ และตั้งค่าระดับเสียงบน DAC ขออนุญาต USB สามารถดังกว่าเอาต์พุตปกติมาก</string>
     <string name="dac_volume">ปริมาณ DAC</string>
     <string name="dac_volume_subtitle">ตั้งค่าบน DAC เอง; เพลงไม่ได้ปรับขนาด</string>
     <string name="usb_allow_fixed_volume">อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง</string>
     <string name="usb_allow_fixed_volume_subtitle">มิฉะนั้น DAC จะเล่นผ่านเอาต์พุตปกติ</string>
     <string name="usb_allow_fixed_volume_confirm_title">เล่นเต็มสเกลเลยเหรอ?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Zenith ไม่สามารถตั้งค่าระดับเสียงของ DAC ประเภทนี้ได้ ดังนั้นจึงเล่นได้เต็มสเกล และจะมีเฉพาะปุ่มหมุนของ DAC เองเท่านั้น (หากมี) ที่จะควบคุมความดัง เสียงนี้อาจดังจนเป็นอันตรายได้หากใช้หูฟังที่ละเอียดอ่อน</string>
+    <string name="usb_allow_fixed_volume_confirm_message">VELORA ไม่สามารถตั้งค่าระดับเสียงของ DAC ประเภทนี้ได้ ดังนั้นจึงเล่นได้เต็มสเกล และจะมีเฉพาะปุ่มหมุนของ DAC เองเท่านั้น (หากมี) ที่จะควบคุมความดัง เสียงนี้อาจดังจนเป็นอันตรายได้หากใช้หูฟังที่ละเอียดอ่อน</string>
     <string name="convert_for_limited_dac">แปลงเป็น DAC ที่มีสเปคต่ำกว่า</string>
     <string name="convert_for_limited_dac_subtitle">แปลงแทร็กที่เกินขีดจำกัดของ DAC ของคุณให้เป็นรูปแบบสูงสุด แทร็กอาจใช้เวลานานกว่าในการเริ่มต้นและจะไม่สมบูรณ์แบบไปจากต้นฉบับเล็กน้อย</string>
     <string name="bit_perfect_confirm_title">เปิดเอาต์พุตบิตสมบูรณ์แบบใช่ไหม</string>
@@ -1466,7 +1466,7 @@
     <string name="spotify_import_language_preference">การตั้งค่าภาษา</string>
     <string name="spotify_import_language_hint">e.g. ปัญจาบ มราฐี เกาหลี…</string>
     <string name="spotify_library_subtitle">เพลย์ลิสต์ Spotify ของคุณ</string>
-    <string name="onboarding_title">เพลงนับล้าน สตรีมบน Zenith</string>
+    <string name="onboarding_title">เพลงนับล้าน สตรีมบน VELORA</string>
     <string name="onboarding_name_prompt">เราควรเรียกคุณว่าอะไร?</string>
     <string name="onboarding_name_hint">ชื่อของคุณ</string>
     <string name="onboarding_name_footer">เพื่อนจะเห็นสิ่งนี้เมื่อคุณ Listen Together คุณสามารถเปลี่ยนได้ในภายหลังในการตั้งค่า</string>
@@ -1492,7 +1492,7 @@
     <string name="song_info_producers">โปรดิวเซอร์</string>
     <string name="song_info_additional_vocals">เสียงร้องเพิ่มเติม</string>
     <string name="song_info_sample">ตัวอย่าง</string>
-    <!-- Settings: Zenith for Wear OS -->
+    <!-- Settings: VELORA for Wear OS -->
     <string name="footer_github">GitHub</string>
     <string name="footer_developer">นักพัฒนา</string>
     <string name="signed_by">ลงนามโดย %1$s</string>
