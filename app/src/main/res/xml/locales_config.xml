@@ -3,5 +3,6 @@
     <locale android:name="en" />
     <locale android:name="id" />
     <locale android:name="ko" />
+    <locale android:name="th" />
 
 </locale-config>
