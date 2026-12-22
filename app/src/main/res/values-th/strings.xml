@@ -53,7 +53,7 @@
     <string name="auto_recents">ล่าสุด</string>
     <string name="auto_liked">เพลงที่ชอบ</string>
     <string name="auto_login_title">ลงชื่อเข้าใช้ YouTube บนโทรศัพท์ของคุณ</string>
-    <string name="auto_login_subtitle">เปิด Zenith บนโทรศัพท์ของคุณเพื่อลงชื่อเข้าใช้</string>
+    <string name="auto_login_subtitle">เปิด VELORA บนโทรศัพท์ของคุณเพื่อลงชื่อเข้าใช้</string>
     <string name="auto_empty_recents_title">ไม่มีเพลงล่าสุด</string>
     <string name="auto_empty_recents_subtitle">เพลงที่คุณเล่นจะปรากฏที่นี่</string>
     <string name="auto_empty_quick_picks_title">ไม่มีข้อเสนอแนะ</string>
@@ -269,6 +269,7 @@
     <string name="crash_heap_fmt">%1$s ของ %2$s (%3$s)</string>
     <string name="app_language">ภาษาของแอป</string>
     <string name="app_language_description">เลือกภาษาที่ Zenith ใช้</string>
+    <string name="thai">ไทย</string>
     <string name="english">อังกฤษ</string>
 
     <string name="indonesian">อินโดนีเซีย</string>
