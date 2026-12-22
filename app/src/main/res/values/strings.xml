@@ -268,8 +268,9 @@
     <string name="crash_open_files">Open files</string>
     <string name="crash_heap_fmt">%1$s of %2$s (%3$s)</string>
     <string name="app_language">App language</string>
-    <string name="app_language_description">Choose the language used by Zenith.</string>
+    <string name="app_language_description">Choose the language used by VELORA.</string>
     <string name="english">English</string>
+    <string name="thai">Thai</string>
 
     <string name="indonesian">Indonesian</string>
     <string name="korean">Korean</string>
