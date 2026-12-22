@@ -1347,7 +1347,7 @@ internal fun SectionHeader(title: String, subtitle: String = "", onShowAll: (() 
     val displaySubtitle = localizeShelfSubtitle(subtitle)
     Row(
         modifier = Modifier
-            .padding(horizontal = PAGE_GUTTER, vertical = 10.dp)
+            .padding(horizontal = PAGE_GUTTER, vertical = 12.dp)
             .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1360,7 +1360,7 @@ internal fun SectionHeader(title: String, subtitle: String = "", onShowAll: (() 
             ) {
                 Text(
                     text = displayTitle,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge.copy(letterSpacing = (-0.35).sp),
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -1693,8 +1693,8 @@ private fun HeroCard(
     Box(
         modifier = modifier
             .aspectRatio(HERO_CARD_RATIO)
-            .clip(RoundedCornerShape(18.dp))
-            .thumbnailBorder(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(22.dp))
+            .thumbnailBorder(RoundedCornerShape(22.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .longPressMenuClickable(
                 onClick = openHeroWithCover,
@@ -1707,9 +1707,9 @@ private fun HeroCard(
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .coverFlightSource(heroToken, item.thumbnailUrl.artworkAt(HEADER_ART_PX), 18.dp)
+                .coverFlightSource(heroToken, item.thumbnailUrl.artworkAt(HEADER_ART_PX), 22.dp)
                 .fillMaxSize()
-                .clip(RoundedCornerShape(18.dp)),
+                .clip(RoundedCornerShape(22.dp)),
         )
         if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
         Column(
