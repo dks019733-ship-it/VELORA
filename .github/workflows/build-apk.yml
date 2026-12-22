@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -66,7 +68,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Siapkan keystore
+      - name: Prepare release signing
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -79,7 +81,7 @@ jobs:
             ALIAS="$KEY_ALIAS"
             KEY_PASS="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
           else
-            echo "::error::Missing KEYSTORE_BASE64. Configure the existing VELORA release signing keystore before publishing installable production APKs."
+            echo "::error::Missing KEYSTORE_BASE64. Configure the VELORA release signing keystore."
             exit 1
           fi
           printf 'storeFile=keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
@@ -119,8 +121,6 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          # Ulangi sampai 3 kali: unduhan dependensi native (libusb) kadang gagal sementara.
-          # Tag rilis (v*) bangun semua ABI; build dev (owner only) cukup arm64.
           ABI_ARGS=""
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then
             ABI_ARGS="-Parm64Only=true"
@@ -130,10 +130,10 @@ jobs:
             -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" 2>&1 | tee build-full.log; do
             n=$((n + 1))
             if [ "$n" -ge 3 ]; then
-              echo "::error::Build gagal setelah $n percobaan."
+              echo "::error::Build failed after $n attempts."
               exit 1
             fi
-            echo "::warning::Build gagal, mengulang ($n/3) dalam 20 detik..."
+            echo "::warning::Build failed; retrying ($n/3) in 20 seconds..."
             sleep 20
           done
 
@@ -148,7 +148,7 @@ jobs:
               tail -n 40 build-full.log >> build-error.txt
             fi
           else
-            echo "Log build tidak tersedia." >> build-error.txt
+            echo "Build log unavailable." >> build-error.txt
           fi
 
       - name: ccache stats
@@ -166,7 +166,7 @@ jobs:
           mkdir -p dist
           for f in app/build/outputs/apk/prod/release/*.apk; do
             case "$(basename "$f")" in
-              *universal*)    cp "$f" "dist/VELORA-${VER}.apk" ;;
+              *universal*)    cp "$f" "dist/VELORA-$VER.apk" ;;
               *arm64-v8a*)    cp "$f" "dist/VELORA-${VER}_arm64-v8a.apk" ;;
               *armeabi-v7a*)  cp "$f" "dist/VELORA-${VER}_armeabi-v7a.apk" ;;
             esac
@@ -225,91 +225,17 @@ jobs:
         run: |
           set -eu
           NL=$'\n'
-
           esc() { printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
-
           REPO_URL="${SERVER_URL}/${REPO}"
           RUN_URL="${REPO_URL}/actions/runs/${RUN_ID}"
-          NOW=$(TZ='Asia/Bangkok' date '+%d %b %Y, %H:%M WITA')
+          NOW=$(TZ='Asia/Bangkok' date '+%d %b %Y, %H:%M ICT')
           TITLE="${HEAD_MSG%%$'\n'*}"
-
-          # A merge shows what came in instead of the bare "Merge branch" title.
-          case "$TITLE" in
-            "Merge branch "*|"Merge pull request "*|"Merge remote-tracking branch "*)
-              MERGE_SRC=$(printf '%s' "$TITLE" | sed -n "s/^Merge .*branch '\([^']*\)'.*/\1/p")
-              if [ -z "$MERGE_SRC" ]; then
-                MERGE_SRC=$(printf '%s' "$TITLE" | sed -n 's/^Merge pull request #[0-9]* from //p')
-              fi
-              MERGED=$(jq -r '[.commits[]? | select(.message | startswith("Merge ") | not) | "- " + (.message | split("\n")[0])] | .[:5] | join("\n")' "$GITHUB_EVENT_PATH" 2>/dev/null || true)
-              TITLE="Merged ${MERGE_SRC:-branch} into ${REF_NAME}"
-              if [ -n "$MERGED" ]; then TITLE="${TITLE}${NL}${NL}${MERGED}"; fi
-              ;;
-          esac
-
           case "$JOB_STATUS" in
-            success)
-              LABEL="BUILD SUCCESS"
-              NOTE="APK build completed. Check the workflow artifacts or tagged release."
-              ;;
-            cancelled)
-              LABEL="BUILD CANCELLED"
-              NOTE="Build was cancelled, most likely replaced by a newer run."
-              ;;
-            *)
-              LABEL="BUILD FAILED"
-              NOTE="Check the workflow log for details."
-              ;;
+            success) LABEL="BUILD SUCCESS"; NOTE="APK build completed. Check workflow artifacts or tagged release." ;;
+            cancelled) LABEL="BUILD CANCELLED"; NOTE="Build was cancelled by a newer run." ;;
+            *) LABEL="BUILD FAILED"; NOTE="Check workflow logs for details." ;;
           esac
-
-          RULE='━━━━━━━━━━━━━━━━━'
-          MSG="<b>${LABEL}</b>${NL}<a href=\"${REPO_URL}\">$(esc "$REPO")</a>${NL}${RULE}${NL}${NL}${NOTE}"
-          if [ -n "$TITLE" ]; then
-            MSG="${MSG}${NL}${NL}<blockquote>$(esc "$TITLE")</blockquote>"
-          fi
-          MSG="${MSG}${NL}${NL}<b>Branch</b> : <code>$(esc "$REF_NAME")</code>"
-          MSG="${MSG}${NL}<b>Commit</b> : <code>${SHA:0:7}</code>"
-          MSG="${MSG}${NL}<b>Actor</b> : $(esc "$ACTOR")"
-          MSG="${MSG}${NL}${NL}${RULE}${NL}<b>Run</b> : #${RUN_NUMBER}${NL}<b>Time</b> : ${NOW}"
-
-          if [ "$JOB_STATUS" = "success" ]; then
-            KEYBOARD=$(jq -nc --arg r "$RUN_URL" --arg c "${REPO_URL}/commit/${SHA}" --arg l "${REPO_URL}/releases" \
-              '{inline_keyboard: [[{text: "Workflow run", url: $r}, {text: "Commit", url: $c}], [{text: "Releases", url: $l}]]}')
-          else
-            ERR_COPY=$(grep "^e: " build-error.txt | head -n 3 | sed -E 's#^e: file://[^ ]*/##' | tr '\n' ' ' | sed 's/ *$//' | head -c 256)
-            [ -n "$ERR_COPY" ] || ERR_COPY=$(grep -m1 -E "What went wrong|Execution failed|Caused by" build-error.txt | head -c 256)
-            [ -n "$ERR_COPY" ] || ERR_COPY="Log tidak tersedia"
-            KEYBOARD=$(jq -nc --arg r "$RUN_URL" --arg c "${REPO_URL}/commit/${SHA}" --arg t "$ERR_COPY" \
-              '{inline_keyboard: [[{text: "Workflow run", url: $r}, {text: "Commit", url: $c}], [{text: "Salin error", copy_text: {text: $t}}]]}')
-          fi
-
-          ARGS=(
-            --data-urlencode "chat_id=${TG_CHAT_ID}"
-            --data-urlencode "parse_mode=HTML"
-            --data-urlencode "disable_web_page_preview=true"
-            --data-urlencode "text=${MSG}"
-            --data-urlencode "reply_markup=${KEYBOARD}"
-          )
-          if [ -n "${TG_TOPIC_ID:-}" ]; then
-            ARGS+=(--data-urlencode "message_thread_id=${TG_TOPIC_ID}")
-          fi
-          if [ "$JOB_STATUS" != "success" ] && [ -f build-full.log ]; then
-            CAPTION="$MSG"
-            if [ "${#CAPTION}" -gt 1000 ]; then
-              CAPTION="<b>BUILD FAILED</b> run #${RUN_NUMBER} (${REF_NAME})"
-            fi
-            DOC_ARGS=(
-              --form-string "chat_id=${TG_CHAT_ID}"
-              --form-string "parse_mode=HTML"
-              --form-string "caption=${CAPTION}"
-              --form-string "reply_markup=${KEYBOARD}"
-              -F "document=@build-full.log;filename=build-log-${RUN_NUMBER}.txt"
-            )
-            if [ -n "${TG_TOPIC_ID:-}" ]; then
-              DOC_ARGS+=(--form-string "message_thread_id=${TG_TOPIC_ID}")
-            fi
-            curl -sS --fail-with-body -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendDocument" "${DOC_ARGS[@]}"
-          else
-            curl -sS --fail-with-body -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" "${ARGS[@]}"
-          fi
-
-
+          MSG="<b>${LABEL}</b>${NL}<a href=\"${REPO_URL}\">$(esc "$REPO")</a>${NL}${NOTE}${NL}${NL}<b>Branch</b> : <code>$(esc "$REF_NAME")</code>${NL}<b>Commit</b> : <code>${SHA:0:7}</code>${NL}<b>Run</b> : #${RUN_NUMBER}"
+          ARGS=(--data-urlencode "chat_id=${TG_CHAT_ID}" --data-urlencode "parse_mode=HTML" --data-urlencode "disable_web_page_preview=true" --data-urlencode "text=${MSG}")
+          if [ -n "${TG_TOPIC_ID:-}" ]; then ARGS+=(--data-urlencode "message_thread_id=${TG_TOPIC_ID}"); fi
+          curl -sS --fail-with-body -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" "${ARGS[@]}"
