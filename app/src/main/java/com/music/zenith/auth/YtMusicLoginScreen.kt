@@ -45,9 +45,9 @@ private const val TAG = "Zenith"
  * Google redirects back to music.youtube.com the listener confirms the profile
  * shown by the live page. This deliberately leaves a multiple-channel account
  * enough time to choose its Personal or Brand identity before anything is
- * saved. The browser's local Google cookies are cleared on the way in without
- * visiting Google's logout endpoint, so adding an account cannot invalidate a
- * previously saved session.
+ * saved. A normal sign-in reuses the WebView's existing Google session; only
+ * the explicit ADD_ACCOUNT flow clears that browser session and requests an
+ * account chooser, without touching the device's other Google sessions.
  *
  * [WebSessionMode.SWITCH_CHANNEL] keeps those cookies and opens YouTube Music
  * itself, so the listener can use the avatar menu's own Accounts list — the one
