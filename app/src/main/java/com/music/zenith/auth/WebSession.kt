@@ -19,6 +19,10 @@ enum class WebSessionMode {
     SWITCH_CHANNEL,
 }
 
+/** Only the explicit add-account flow should discard the WebView's current Google session. */
+internal fun WebSessionMode.requiresFreshGoogleAccountChooser(): Boolean =
+    this == WebSessionMode.ADD_ACCOUNT
+
 /**
  * A session lifted out of the in-app browser: the cookie, plus who the page
  * being looked at says it is.
