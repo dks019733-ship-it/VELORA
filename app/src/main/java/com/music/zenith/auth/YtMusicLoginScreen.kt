@@ -93,11 +93,13 @@ fun YtMusicLoginScreen(
     AndroidView(
         modifier = modifier.fillMaxSize(),
         factory = { context ->
-            if (mode == WebSessionMode.SIGN_IN) {
+            if (mode == WebSessionMode.ADD_ACCOUNT) {
                 BrowserSession.clearGoogleCookies()
-            } else initialCookie?.let(BrowserSession::installGoogleCookies)
+            } else if (mode == WebSessionMode.SWITCH_CHANNEL) {
+                initialCookie?.let(BrowserSession::installGoogleCookies)
+            }
             WebView(context).apply {
-                if (mode == WebSessionMode.SIGN_IN) {
+                if (mode == WebSessionMode.ADD_ACCOUNT) {
                     clearCache(true)
                     clearHistory()
                     clearFormData()
@@ -118,7 +120,13 @@ fun YtMusicLoginScreen(
                 }
 
                 webView = this
-                loadUrl(when (mode) {\n                    WebSessionMode.SIGN_IN -> LOGIN_URL\n                    WebSessionMode.ADD_ACCOUNT -> ADD_ACCOUNT_LOGIN_URL\n                    WebSessionMode.SWITCH_CHANNEL -> "$MUSIC_ORIGIN/"\n                })
+                loadUrl(
+                    when (mode) {
+                        WebSessionMode.SIGN_IN -> LOGIN_URL
+                        WebSessionMode.ADD_ACCOUNT -> ADD_ACCOUNT_LOGIN_URL
+                        WebSessionMode.SWITCH_CHANNEL -> "$MUSIC_ORIGIN/"
+                    },
+                )
             }
         },
     )
