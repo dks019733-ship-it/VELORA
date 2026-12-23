@@ -8,6 +8,9 @@ enum class WebSessionMode {
     /** No usable session yet: sign in to Google. */
     SIGN_IN,
 
+    /** Add another Google account and explicitly show the account chooser. */
+    ADD_ACCOUNT,
+
     /**
      * Already signed in, but on the wrong channel. Opens YouTube Music itself
      * so its own Accounts switcher can be used, and takes the session from
@@ -15,6 +18,10 @@ enum class WebSessionMode {
      */
     SWITCH_CHANNEL,
 }
+
+/** Only the explicit add-account flow should discard the WebView's current Google session. */
+internal fun WebSessionMode.requiresFreshGoogleAccountChooser(): Boolean =
+    this == WebSessionMode.ADD_ACCOUNT
 
 /**
  * A session lifted out of the in-app browser: the cookie, plus who the page

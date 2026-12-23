@@ -3936,7 +3936,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // a duplicate after cookies rotate.
             val accountId = when (mode) {
                 WebSessionMode.SWITCH_CHANNEL -> oldAccountId
-                WebSessionMode.SIGN_IN -> authStore.sessions.firstOrNull {
+                WebSessionMode.SIGN_IN, WebSessionMode.ADD_ACCOUNT -> authStore.sessions.firstOrNull {
                     account.email.isNotBlank() && it.email.equals(account.email, ignoreCase = true)
                 }?.accountId ?: sessionId(session.cookie, null)
             }

@@ -58,8 +58,7 @@ private const val SPLASH_CAP_TO_FONT = 0.72f
 private const val SPLASH_MARK_NUDGE_TO_FONT = 0.04f
 
 /**
- * A full-screen splash in Apple Music's manner: a red gradient from a lighter
- * top to a deeper bottom, with the mark and its word centred in white. Drawn
+ * A full-screen VELORA splash: a restrained graphite-to-black gradient with the silver wordmark centred. Drawn
  * above everything else on a cold start, then faded out; remembered across
  * recreation so a rotation does not bring it back.
  */
@@ -85,7 +84,7 @@ fun AppSplash(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color(0xFFFF5D73), Color(0xFFF72A45)),
+                        listOf(Color(0xFF292B30), Color(0xFF090A0C)),
                     ),
                 )
                 // Nothing underneath should react while the splash is up.

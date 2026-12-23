@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[no build]') }}
+    if: ${{ github.event_name == 'pull_request' || !contains(github.event.head_commit.message, '[no build]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:
@@ -28,8 +30,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           lfs: true
-          token: ${{ secrets.PRIVATE_MODULE_TOKEN || github.token }}
-          submodules: ${{ secrets.PRIVATE_MODULE_TOKEN != '' && 'recursive' || 'false' }}
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -87,6 +87,14 @@ jobs:
           printf 'storeFile=keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$STORE_PASS" "$ALIAS" "$KEY_PASS" > keystore.properties
 
+      - name: Print release certificate SHA-1 (public fingerprint)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          keytool -list -v -keystore keystore.jks -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" \
+            | grep -E 'SHA1:'
+
       - name: Setup Rust (DSP core)
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -108,6 +116,17 @@ jobs:
         run: |
           command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
           echo "ANDROID_NDK_HOME=/usr/local/lib/android/sdk/ndk/27.0.12077973" >> "$GITHUB_ENV"
+
+      - name: Build host Rust DSP for JVM tests
+        run: |
+          cargo build --manifest-path native/zenith_dsp/Cargo.toml --release
+          echo "JAVA_TOOL_OPTIONS=-Djava.library.path=$GITHUB_WORKSPACE/native/zenith_dsp/target/release" >> "$GITHUB_ENV"
+
+      - name: Run production unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testProdReleaseUnitTest --stacktrace \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8"
 
       - name: Build release APK
         env:

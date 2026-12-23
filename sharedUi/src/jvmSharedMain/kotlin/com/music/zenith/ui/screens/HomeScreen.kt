@@ -79,9 +79,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Cached
 import androidx.compose.material.icons.rounded.Favorite
@@ -1282,9 +1284,12 @@ fun CompactTrackRow(
  */
 @Composable
 private fun HomeTitle(title: String, hideBranding: Boolean, modifier: Modifier = Modifier) {
-    val style = MaterialTheme.typography.displayLarge
+    val style = MaterialTheme.typography.displayLarge.copy(
+        fontWeight = FontWeight.Light,
+        letterSpacing = (-1.1).sp,
+    )
     val logoHeight = with(LocalDensity.current) { (style.fontSize * LOGO_TO_FONT).toDp() }
-    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 12.dp)) {
+    Column(modifier = modifier.padding(horizontal = PAGE_GUTTER, vertical = 16.dp)) {
         if (hideBranding) {
             Text(
                 text = title,
@@ -1360,7 +1365,10 @@ internal fun SectionHeader(title: String, subtitle: String = "", onShowAll: (() 
             ) {
                 Text(
                     text = displayTitle,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = (-0.25).sp,
+                    ),
                     color = MaterialTheme.colorScheme.onBackground,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
