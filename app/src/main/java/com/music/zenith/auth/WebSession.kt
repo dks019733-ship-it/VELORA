@@ -8,6 +8,9 @@ enum class WebSessionMode {
     /** No usable session yet: sign in to Google. */
     SIGN_IN,
 
+    /** Add another Google account and explicitly show the account chooser. */
+    ADD_ACCOUNT,
+
     /**
      * Already signed in, but on the wrong channel. Opens YouTube Music itself
      * so its own Accounts switcher can be used, and takes the session from
