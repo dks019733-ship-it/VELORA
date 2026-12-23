@@ -87,6 +87,14 @@ jobs:
           printf 'storeFile=keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$STORE_PASS" "$ALIAS" "$KEY_PASS" > keystore.properties
 
+      - name: Print release certificate SHA-1 (public fingerprint)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          keytool -list -v -keystore keystore.jks -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" \
+            | grep -E 'SHA1:'
+
       - name: Setup Rust (DSP core)
         uses: dtolnay/rust-toolchain@stable
         with:
