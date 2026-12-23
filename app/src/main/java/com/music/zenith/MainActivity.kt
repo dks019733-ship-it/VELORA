@@ -6871,7 +6871,7 @@ private fun ZenithApp(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 text = when (mode) {
-                                    WebSessionMode.SIGN_IN -> stringResource(R.string.sign_in_youtube_music)
+                                    WebSessionMode.SIGN_IN, WebSessionMode.ADD_ACCOUNT -> stringResource(R.string.sign_in_youtube_music)
                                     WebSessionMode.SWITCH_CHANNEL -> stringResource(R.string.choose_profile)
                                 },
                                 style = MaterialTheme.typography.titleMedium,
@@ -7069,7 +7069,7 @@ private fun ZenithApp(
                 onSelect = { selected, profile -> viewModel.selectProfile(selected.accountId, profile.profileId) },
                 onAddAccount = {
                     showAccountSelector = false
-                    webSession = WebSessionMode.SIGN_IN
+                    webSession = WebSessionMode.ADD_ACCOUNT
                 },
                 onRemoveAccount = { selected ->
                     viewModel.removeAccount(selected.accountId)
