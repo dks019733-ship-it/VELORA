@@ -93,7 +93,7 @@ fun YtMusicLoginScreen(
     AndroidView(
         modifier = modifier.fillMaxSize(),
         factory = { context ->
-            if (mode == WebSessionMode.ADD_ACCOUNT) {
+            if (mode.requiresFreshGoogleAccountChooser()) {
                 BrowserSession.clearGoogleCookies()
             } else if (mode == WebSessionMode.SWITCH_CHANNEL) {
                 initialCookie?.let(BrowserSession::installGoogleCookies)
